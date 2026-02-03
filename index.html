@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberte --- Lava Lamp Portfolio</title>
+    <style>
+
+        /* --- CONSTRUCTION BADGE --- */
+        .construction-badge {
+            position: fixed;
+            top: 100px;
+            left: 40px;      /* Sætter den til venstre side */
+            right: auto;     /* Deaktiverer højre side, hvis den driller */
+            z-index: 2005;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #eafb02; /* Construction yellow */
+            border-radius: 50%;
+            box-shadow: 0 0 10px #731010;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive adjustment */
+        @media (max-width: 768px) {
+            .construction-badge {
+                top: auto;
+                bottom: 150px; /* Above contact card */
+                right: 20px;
+            }
+        }
+
+        :root {
+            --bg-color: #c8c8c0;
+            --text-dark: #1a1a1a;
+            --lava-color: #611160;
+            --elastic-ease: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION & CONTACTS --- */
+        nav {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            z-index: 2000;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.5s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-card {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 2000;
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(25px);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 160px;
+            transition: opacity 0.5s ease;
+        }
+
+        .contact-card span { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; opacity: 0.6; }
+        .contact-card a { color: var(--text-dark); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+        .contact-card a:hover { opacity: 0.5; transform: translateX(5px); }
+
+        /* --- DYNAMIC LAVA BACKGROUND --- */
+        .lava-background {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            filter: url('#realistic-lava');
+            overflow: hidden;
+            transition: background-color 1s ease;
+        }
+
+        .drop {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, var(--lava-color), #a753d1);
+            bottom: -20%;
+            border-radius: 50%;
+            animation: rise infinite ease-in-out;
+            transition: background 1s ease;
+        }
+
+        .drop:nth-child(1) { width: 350px; height: 400px; left: 10%; animation-duration: 18s; }
+        .drop:nth-child(2) { width: 200px; height: 250px; left: 30%; animation-duration: 25s; animation-delay: -5s; }
+        .drop:nth-child(3) { width: 450px; height: 450px; left: 50%; animation-duration: 22s; animation-delay: -2s; }
+        .drop:nth-child(4) { width: 180px; height: 220px; left: 75%; animation-duration: 20s; animation-delay: -10s; }
+        .drop:nth-child(5) { width: 300px; height: 350px; left: 85%; animation-duration: 28s; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-120vh) scale(1.2); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        .hero-text {
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(4rem, 15vw, 18rem);
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin: 0;
+            transition: font-weight 0.1s ease;
+        }
+
+        .hero-text p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-top: 2rem;
+            font-weight: 500;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SCROLL SECTIONS --- */
+        .scroll-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 80px;
+            position: relative;
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .content-wrapper.reverse {
+            direction: rtl;
+        }
+
+        .content-wrapper.reverse > * {
+            direction: ltr;
+        }
+
+        .text-content {
+            padding-right: 40px;
+        }
+
+        .content-wrapper.reverse .text-content {
+            padding-right: 0;
+            padding-left: 40px;
+        }
+
+        .text-content h2 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .text-content p {
+            font-size: clamp(1rem, 1.5vw, 1.3rem);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .text-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .text-content li {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .text-content li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+        }
+
+        .visual-content {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .placeholder-visual {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .placeholder-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Special styling for personal photo - make it fit properly */
+        .personal-photo-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .personal-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- SCROLL-DRIVEN CAROUSEL SECTION --- */
+        .carousel-section {
+            min-height: 600vh;
+            position: relative;
+            padding: 0;
+        }
+
+        .carousel-sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .carousel-content {
+            width: 100%;
+            padding: 0 80px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            will-change: opacity;
+        }
+
+        .carousel-content.visible {
+            opacity: 1;
+        }
+
+        .carousel-title {
+            position: absolute;
+            top: 50%;
+            left: 80px;
+            transform: translateY(-50%);
+            z-index: 10;
+            max-width: 600px;
+            opacity: 1;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+        }
+
+        .carousel-title.shifted {
+            top: 120px;
+            transform: translateY(0);
+            max-width: 500px;
+        }
+
+        .carousel-title.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-title h2 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .carousel-title p {
+            font-size: clamp(1rem, 1.5vw, 1.3rem);
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 40px;
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        .carousel-item {
+            flex-shrink: 0;
+            width: 500px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-item-placeholder {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* --- SCROLL INDICATOR --- */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(55, 52, 52, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            z-index: 2000;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .content-wrapper.reverse {
+                direction: ltr;
+            }
+
+            .text-content,
+            .content-wrapper.reverse .text-content {
+                padding-right: 0;
+                padding-left: 0;
+            }
+
+            nav {
+                top: 20px;
+                left: 20px;
+                font-size: 0.75rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .contact-card {
+                bottom: 20px;
+                left: 20px;
+                padding: 1rem;
+                min-width: 140px;
+            }
+
+            .scroll-indicator {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 0.8rem;
+            }
+
+            .scroll-section {
+                padding: 80px 40px;
+            }
+
+            .carousel-title {
+                top: 50%;
+                left: 40px;
+                max-width: 400px;
+            }
+
+            .carousel-title.shifted {
+                top: 80px;
+                max-width: 400px;
+            }
+
+            .carousel-content {
+                padding: 0 40px;
+            }
+
+            .carousel-item {
+                width: 400px;
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scroll-section {
+                padding: 60px 20px;
+            }
+
+            nav {
+                font-size: 0.7rem;
+                padding: 0.5rem 0.8rem;
+            }
+
+            .contact-card {
+                padding: 0.8rem;
+                min-width: 120px;
+            }
+
+            .contact-card span {
+                font-size: 0.6rem;
+            }
+
+            .contact-card a {
+                font-size: 0.75rem;
+            }
+
+            .carousel-title {
+                top: 50%;
+                left: 20px;
+                max-width: calc(100% - 40px);
+            }
+
+            .carousel-title.shifted {
+                top: 60px;
+            }
+
+            .carousel-content {
+                padding: 0 20px;
+            }
+
+            .carousel-item {
+                width: 300px;
+                height: 400px;
+            }
+
+            .carousel-track {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <defs>
+        <filter id="realistic-lava">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -12" result="goo" />
+            <feSpecularLighting in="goo" surfaceScale="5" specularConstant="0.8" specularExponent="35" lighting-color="#ffffff" result="spec">
+                <fePointLight x="50%" y="20%" z="150" />
+            </feSpecularLighting>
+            <feComposite in="spec" in2="goo" operator="in" result="spec" />
+            <feComposite in="goo" in2="spec" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+        </filter>
+    </defs>
+</svg>
+
+<div class="lava-background" id="lavaBackground">
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+</div>
+
+<nav onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Alberte --- Lava Lamp Portfolio</nav>
+
+<div class="contact-card">
+    <span>Contact Details</span>
+    <a href="mailto:albertevalentinmadsen@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/alberte-valentin-madsen-5a3475364/">LinkedIn</a>
+    <a href="tel:+4553952354">Mobile</a>
+</div>
+
+<div class="scroll-indicator" id="scrollPercent">0%</div>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-text">
+        <h1 id="kinetic-title">Port<br>Folio</h1>
+        <br>
+        <h2>Playful Design and Vibe Coding</h2>
+    </div>
+</section>
+
+<!-- SECTION 1: EDUCATION -->
+<section class="scroll-section">
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2>From Zero to Headhunted</h2>
+            <p>I've always believed that the best way to understand something is to dive straight in and start "breaking" things—in a good way. One year ago, the technical side of design wasn't even on my radar. Since then, I've built my skills from the ground up, turning curiosity into a toolkit.</p>
+            <ul>
+                <li><strong>Multimedia Design</strong> - 3rd semester student at Zealand - Køge (2025-2027)</li>
+                <li><strong>Makerspace</strong> - Headhunted in my 1st semester to help others create physical products from digital designs.</li>
+                <li><strong>The Vibe</strong> - I love the journey of teaching myself new tools—from 3D printing to AI coding.</li>
+                <br>
+            </ul>
+        </div>
+        <div class="visual-content">
+            <div class="placeholder-visual">
+                <span style="position: absolute;">Your Education Photos</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: TECHNICAL SKILLS -->
+<section class="scroll-section">
+    <div class="content-wrapper reverse">
+        <div class="visual-content">
+            <div class="placeholder-visual">
+                <span style="position: absolute;">Skills Visualization</span>
+            </div>
+        </div>
+        <div class="text-content">
+            <h2>My Playgrounds</h2>
+            <p>In just one year, I've built a toolkit of modern technologies to bring my creative visions to life.</p>
+            <ul>
+                <li><strong>Frontend:</strong> HTML, CSS, JavaScript and Vibe Coding (AI)</li>
+                <li><strong>Visual:</strong> Figma, Adobe Suite (Photoshop, Illustrator, etc.)</li>
+                <li><strong>Tools:</strong> GitHub, Simply (Domain), AI Tools</li>
+                <li><strong>Physical:</strong> 3D Printing, Embroidery, Cup printing, T-shirt making etc.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: FEATURED PROJECTS -->
+<section class="scroll-section">
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2>From Concept to Creation</h2>
+            <p>A selection of work that showcases my approach to solving problems through code and design.</p>
+            <ul>
+                <li><strong>The Vibe Coding Experiment</strong> - An interactive web prototype built entirely using AI and "Vibe Coding." This project demonstrates my ability to rapidly prototype and implement complex ideas without technical barriers. <a href="http://world-clock.test/">Click here to go see</a></li>
+                <li><strong>Makerspace Physicals</strong> - Translating digital vector art into physical reality. This project features custom apparel and 3D-printed prototypes, showcasing my ability to handle production from screen to machine.</li>
+                <li><strong>Visual Identity Play</strong> - An exploration of color dynamics and "flow" inspired by fluid aesthetics. This project focuses on how visual elements can stop a scroll and create an emotional connection.</li>
+                <li><strong>UI/UX Logic</strong> - A Figma-based study on user-first design. I focus on creating intuitive flows while maintaining a playful and engaging visual language that keeps users curious.</li>
+            </ul>
+        </div>
+        <div class="visual-content">
+            <div class="placeholder-visual">
+                <span style="position: absolute;">Project Gallery</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: WORK EXPERIENCE -->
+<section class="scroll-section">
+    <div class="content-wrapper reverse">
+        <div class="visual-content">
+            <div class="placeholder-visual">
+                <span style="position: absolute;">Work Photos</span>
+            </div>
+        </div>
+        <div class="text-content">
+            <h2>Experience</h2>
+            <p>Real-world experience that has shaped my understanding of professional development and teamwork.</p>
+            <ul>
+                <li><strong>Frontend Developer Intern</strong> - Tech Startup Copenhagen (2024-2025). Developed responsive web interfaces and collaborated with design team on user experience improvements.</li>
+                <li><strong>Freelance Web Designer</strong> - Various Clients (2023-Present). Created custom websites for small businesses, focusing on modern aesthetics and mobile-first approaches.</li>
+                <li><strong>Student Developer</strong> - University Projects (2023-2025). Led team projects, conducted code reviews, and mentored junior developers.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: PERSONAL STORY -->
+<section class="scroll-section">
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2>My Journey</h2>
+            <p>-- From intuition to interaction --</p>
+            <p>I didn't start as a "tech-person," but I've always been a visual thinker. My journey is driven by a simple approach: I feel my way through colors and vibes, then use technology to bring them to life.</p>
+            <p>* Self-Taught Roots: I've built my technical toolkit from scratch in just one year—from Figma to AI-powered coding.</p>
+            <p>* The Maker Mindset: Being headhunted for the Makerspace taught me that the best way to learn is to play, experiment, and dare to fail.</p>
+            <p>* Always Exploring: Whether I'm designing posters as a hobby or building digital prototypes, I'm on a constant mission to learn something new.</p>
+        </div>
+        <div class="visual-content">
+            <div class="personal-photo-box">
+                <img src="fotos/albertetegning.png" alt="Personal photos">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: POSTER DESIGN & VISUAL ARTS WITH SCROLL CAROUSEL -->
+<section class="carousel-section" id="carouselSection">
+    <div class="carousel-sticky-wrapper">
+        <div class="carousel-title">
+            <h2>Poster Design & Visual Arts</h2>
+            <p>Personal Passion. Exploring color and layout to inspire my professional UI and graphic work.</p>
+        </div>
+        <div class="carousel-content">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-item">
+                    <img src="fotos/lavendel.png" alt="Poster 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/pingvin.png" alt="Poster 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/porsche.png" alt="Poster 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/parfume.png" alt="Poster 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/vindrue.png" alt="Poster 5">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/tintin.png" alt="Poster 6">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/mascare.png" alt="Poster 7">
+                </div>
+                <div class="carousel-item">
+                    <img src="fotos/blomst.png" alt="Poster 8">
+                </div>
+                <!-- Extra invisible spacer items to ensure all images are visible -->
+                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
+                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
+                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 7: CONTACT & CTA -->
+<section class="scroll-section" style="min-height: 80vh;">
+    <div class="content-wrapper" style="grid-template-columns: 1fr; text-align: center;">
+        <div class="text-content" style="padding: 0;">
+            <h2>Let's Create Something Amazing</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 3rem;">I'm always open to new opportunities, collaborations, and conversations about technology and design.</p>
+            <p style="font-size: 1.2rem;">Whether you have a project in mind, need a developer for your team, or just want to chat about the latest web trends—I'd love to hear from you.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Kinetic title effect
+    const title = document.getElementById('kinetic-title');
+    window.addEventListener('mousemove', (e) => {
+        title.style.fontWeight = Math.round(100 + (e.clientX / window.innerWidth * 800));
+    });
+
+    // Color transition based on scroll
+    const lavaBackground = document.getElementById('lavaBackground');
+    const drops = document.querySelectorAll('.drop');
+    const body = document.body;
+    const scrollPercent = document.getElementById('scrollPercent');
+
+    // Color schemes for different sections
+    const colorSchemes = [
+        { bg: '#efedea', lava1: '#611160', lava2: '#a753d1' }, // Orange + Purple
+        { bg: '#0a7ea4', lava1: '#1e3a8a', lava2: '#3b82f6' }, // Blue + Navy
+        { bg: '#059669', lava1: '#064e3b', lava2: '#10b981' }, // Green + Emerald
+        { bg: '#dc2626', lava1: '#7c2d12', lava2: '#f97316' }, // Red + Orange
+        { bg: '#7c3aed', lava1: '#4c1d95', lava2: '#a78bfa' }, // Purple + Violet
+        { bg: '#ea580c', lava1: '#831843', lava2: '#f472b6' }, // Orange + Pink
+        { bg: '#0891b2', lava1: '#164e63', lava2: '#22d3ee' }  // Cyan + Teal
+    ];
+
+    function updateColors() {
+        const scrollPosition = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollFraction = scrollPosition / documentHeight;
+
+        // Update scroll percentage indicator
+        scrollPercent.textContent = Math.round(scrollFraction * 100) + '%';
+
+        // Calculate which section we're in
+        const totalSections = colorSchemes.length;
+        const sectionIndex = Math.min(Math.floor(scrollFraction * totalSections), totalSections - 1);
+        const nextSectionIndex = Math.min(sectionIndex + 1, totalSections - 1);
+
+        // Calculate transition progress within section
+        const sectionProgress = (scrollFraction * totalSections) % 1;
+
+        // Get current and next colors
+        const currentColors = colorSchemes[sectionIndex];
+        const nextColors = colorSchemes[nextSectionIndex];
+
+        // Interpolate colors
+        const bgColor = interpolateColor(currentColors.bg, nextColors.bg, sectionProgress);
+        const lavaColor1 = interpolateColor(currentColors.lava1, nextColors.lava1, sectionProgress);
+        const lavaColor2 = interpolateColor(currentColors.lava2, nextColors.lava2, sectionProgress);
+
+        // Apply colors
+        body.style.backgroundColor = bgColor;
+        lavaBackground.style.backgroundColor = bgColor;
+
+        drops.forEach(drop => {
+            drop.style.background = `radial-gradient(circle at 30% 30%, ${lavaColor1}, ${lavaColor2})`;
+        });
+    }
+
+    function interpolateColor(color1, color2, fraction) {
+        const hex1 = color1.replace('#', '');
+        const hex2 = color2.replace('#', '');
+
+        const r1 = parseInt(hex1.substr(0, 2), 16);
+        const g1 = parseInt(hex1.substr(2, 2), 16);
+        const b1 = parseInt(hex1.substr(4, 2), 16);
+
+        const r2 = parseInt(hex2.substr(0, 2), 16);
+        const g2 = parseInt(hex2.substr(2, 2), 16);
+        const b2 = parseInt(hex2.substr(4, 2), 16);
+
+        const r = Math.round(r1 + (r2 - r1) * fraction);
+        const g = Math.round(g1 + (g2 - g1) * fraction);
+        const b = Math.round(b1 + (b2 - b1) * fraction);
+
+        return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+    }
+
+    // Scroll-driven carousel with delayed start and smooth animation
+    const carouselSection = document.getElementById('carouselSection');
+    const carouselTrack = document.getElementById('carouselTrack');
+    const carouselTitle = document.querySelector('.carousel-title');
+    const carouselContent = document.querySelector('.carousel-content');
+
+    let ticking = false;
+    let cachedTrackWidth = 0;
+    let cachedMaxScroll = 0;
+
+    // Cache expensive calculations
+    function cacheCarouselDimensions() {
+        cachedTrackWidth = carouselTrack.scrollWidth;
+        cachedMaxScroll = cachedTrackWidth - window.innerWidth;
+    }
+
+    // Initial cache
+    cacheCarouselDimensions();
+
+    // Recalculate on resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(cacheCarouselDimensions, 100);
+    });
+
+    function updateCarousel() {
+        const sectionRect = carouselSection.getBoundingClientRect();
+        const sectionTop = sectionRect.top;
+        const sectionHeight = carouselSection.offsetHeight;
+        const viewportHeight = window.innerHeight;
+
+        // Calculate progress through the entire carousel section (0 to 1)
+        const totalProgress = Math.max(0, Math.min(1, (viewportHeight - sectionTop) / (sectionHeight + viewportHeight)));
+
+        // First 25% of scroll: show title centered
+        // Next 5%: fade out title
+        // Remaining 70%: scroll carousel
+        if (totalProgress < 0.25) {
+            // Title phase - title is centered
+            if (carouselTitle.classList.contains('shifted')) {
+                carouselTitle.classList.remove('shifted');
+                carouselTitle.classList.remove('hidden');
+                carouselContent.classList.remove('visible');
+            }
+            if (carouselTrack.style.transform !== 'translateX(0px)') {
+                carouselTrack.style.transform = 'translate3d(0px, 0, 0)';
+            }
+        } else if (totalProgress < 0.3) {
+            // Transition phase - fade out title
+            if (!carouselTitle.classList.contains('shifted')) {
+                carouselTitle.classList.add('shifted');
+                carouselTitle.classList.add('hidden');
+                carouselContent.classList.add('visible');
+            }
+            if (carouselTrack.style.transform !== 'translateX(0px)') {
+                carouselTrack.style.transform = 'translate3d(0px, 0, 0)';
+            }
+        } else {
+            // Carousel phase - title is hidden, carousel scrolls
+            if (!carouselTitle.classList.contains('shifted')) {
+                carouselTitle.classList.add('shifted');
+                carouselTitle.classList.add('hidden');
+                carouselContent.classList.add('visible');
+            }
+
+            // Normalize progress for carousel movement (0 to 1 for the remaining 70%)
+            const carouselProgress = (totalProgress - 0.3) / 0.7;
+
+            // Use cached dimensions for better performance
+            const translateX = -carouselProgress * cachedMaxScroll;
+
+            // Use translate3d for hardware acceleration
+            carouselTrack.style.transform = `translate3d(${translateX}px, 0, 0)`;
+        }
+
+        ticking = false;
+    }
+
+    function requestCarouselUpdate() {
+        if (!ticking) {
+            requestAnimationFrame(updateCarousel);
+            ticking = true;
+        }
+    }
+
+    // Update on scroll
+    window.addEventListener('scroll', () => {
+        updateColors();
+        requestCarouselUpdate();
+    });
+
+    // Initial calls
+    updateColors();
+    updateCarousel();
+</script>
+
+<div class="construction-badge">
+    <div class="pulse-dot"></div>
+    <span>Vibe in Progress / Under Construction</span>
+</div>
+
+</body>
+</html>
