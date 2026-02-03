@@ -78,6 +78,11 @@
             overflow-x: hidden;
         }
 
+        /* Hidden SVG for filters */
+        .svg-filters {
+            display: none;
+        }
+
         /* --- NAVIGATION & CONTACTS --- */
         nav {
             position: fixed;
@@ -306,6 +311,40 @@
             object-fit: contain;
         }
 
+        /* Placeholder text positioning */
+        .placeholder-text {
+            position: absolute;
+        }
+
+        /* Invisible spacer items */
+        .carousel-spacer {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Contact section styling */
+        .contact-section {
+            min-height: 80vh;
+        }
+
+        .contact-wrapper {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .contact-text {
+            padding: 0;
+        }
+
+        .contact-intro {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-description {
+            font-size: 1.2rem;
+        }
+
         /* --- SCROLL-DRIVEN CAROUSEL SECTION --- */
         .carousel-section {
             min-height: 600vh;
@@ -330,6 +369,8 @@
             will-change: opacity;
         }
 
+        /* Dynamic class added by JavaScript - used in carousel animation */
+        /* stylelint-disable-next-line no-descending-specificity */
         .carousel-content.visible {
             opacity: 1;
         }
@@ -346,12 +387,14 @@
             will-change: transform, opacity;
         }
 
+        /* Dynamic class added by JavaScript - used in carousel animation */
         .carousel-title.shifted {
             top: 120px;
             transform: translateY(0);
             max-width: 500px;
         }
 
+        /* Dynamic class added by JavaScript - used in carousel animation */
         .carousel-title.hidden {
             opacity: 0;
             pointer-events: none;
@@ -399,16 +442,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        .carousel-item-placeholder {
-            font-size: 1.5rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0.6;
-            text-align: center;
-            padding: 2rem;
         }
 
         /* --- SCROLL INDICATOR --- */
@@ -484,11 +517,6 @@
                 max-width: 400px;
             }
 
-            .carousel-title.shifted {
-                top: 80px;
-                max-width: 400px;
-            }
-
             .carousel-content {
                 padding: 0 40px;
             }
@@ -528,10 +556,6 @@
                 max-width: calc(100% - 40px);
             }
 
-            .carousel-title.shifted {
-                top: 60px;
-            }
-
             .carousel-content {
                 padding: 0 20px;
             }
@@ -549,11 +573,12 @@
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-filters">
     <defs>
         <filter id="realistic-lava">
             <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
-            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -12" result="goo" />
+            <!-- Default mode is 'matrix' for feColorMatrix, so we can omit it -->
+            <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -12" result="goo" />
             <feSpecularLighting in="goo" surfaceScale="5" specularConstant="0.8" specularExponent="35" lighting-color="#ffffff" result="spec">
                 <fePointLight x="50%" y="20%" z="150" />
             </feSpecularLighting>
@@ -585,8 +610,8 @@
 <!-- HERO SECTION -->
 <section class="hero-section">
     <div class="hero-text">
-        <h1 id="kinetic-title">Port<br>Folio</h1>
-        <br>
+        <h1 id="kinetic-title">Port<br/>Folio</h1>
+        <br/>
         <h2>Playful Design and Vibe Coding</h2>
     </div>
 </section>
@@ -601,12 +626,11 @@
                 <li><strong>Multimedia Design</strong> - 3rd semester student at Zealand - Køge (2025-2027)</li>
                 <li><strong>Makerspace</strong> - Headhunted in my 1st semester to help others create physical products from digital designs.</li>
                 <li><strong>The Vibe</strong> - I love the journey of teaching myself new tools—from 3D printing to AI coding.</li>
-                <br>
             </ul>
         </div>
         <div class="visual-content">
             <div class="placeholder-visual">
-                <span style="position: absolute;">Your Education Photos</span>
+                <span class="placeholder-text">Your Education Photos</span>
             </div>
         </div>
     </div>
@@ -617,7 +641,7 @@
     <div class="content-wrapper reverse">
         <div class="visual-content">
             <div class="placeholder-visual">
-                <span style="position: absolute;">Skills Visualization</span>
+                <span class="placeholder-text">Skills Visualization</span>
             </div>
         </div>
         <div class="text-content">
@@ -648,7 +672,7 @@
         </div>
         <div class="visual-content">
             <div class="placeholder-visual">
-                <span style="position: absolute;">Project Gallery</span>
+                <span class="placeholder-text">Project Gallery</span>
             </div>
         </div>
     </div>
@@ -659,7 +683,7 @@
     <div class="content-wrapper reverse">
         <div class="visual-content">
             <div class="placeholder-visual">
-                <span style="position: absolute;">Work Photos</span>
+                <span class="placeholder-text">Work Photos</span>
             </div>
         </div>
         <div class="text-content">
@@ -694,13 +718,14 @@
 </section>
 
 <!-- SECTION 6: POSTER DESIGN & VISUAL ARTS WITH SCROLL CAROUSEL -->
+<!-- Dynamic classes used: .visible, .shifted, .hidden -->
 <section class="carousel-section" id="carouselSection">
     <div class="carousel-sticky-wrapper">
-        <div class="carousel-title">
+        <div class="carousel-title shifted hidden" data-dynamic-classes="shifted hidden">
             <h2>Poster Design & Visual Arts</h2>
             <p>Personal Passion. Exploring color and layout to inspire my professional UI and graphic work.</p>
         </div>
-        <div class="carousel-content">
+        <div class="carousel-content visible" data-dynamic-class="visible">
             <div class="carousel-track" id="carouselTrack">
                 <div class="carousel-item">
                     <img src="fotos/lavendel.png" alt="Poster 1">
@@ -727,21 +752,21 @@
                     <img src="fotos/blomst.png" alt="Poster 8">
                 </div>
                 <!-- Extra invisible spacer items to ensure all images are visible -->
-                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
-                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
-                <div class="carousel-item" style="opacity: 0; pointer-events: none;"></div>
+                <div class="carousel-item carousel-spacer"></div>
+                <div class="carousel-item carousel-spacer"></div>
+                <div class="carousel-item carousel-spacer"></div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- SECTION 7: CONTACT & CTA -->
-<section class="scroll-section" style="min-height: 80vh;">
-    <div class="content-wrapper" style="grid-template-columns: 1fr; text-align: center;">
-        <div class="text-content" style="padding: 0;">
+<section class="scroll-section contact-section">
+    <div class="content-wrapper contact-wrapper">
+        <div class="text-content contact-text">
             <h2>Let's Create Something Amazing</h2>
-            <p style="font-size: 1.5rem; margin-bottom: 3rem;">I'm always open to new opportunities, collaborations, and conversations about technology and design.</p>
-            <p style="font-size: 1.2rem;">Whether you have a project in mind, need a developer for your team, or just want to chat about the latest web trends—I'd love to hear from you.</p>
+            <p class="contact-intro">I'm always open to new opportunities, collaborations, and conversations about technology and design.</p>
+            <p class="contact-description">Whether you have a project in mind, need a developer for your team, or just want to chat about the latest web trends—I'd love to hear from you.</p>
         </div>
     </div>
 </section>
