@@ -2,7 +2,7 @@
 <project version="4">
   <component name="WebServers">
     <option name="servers">
-      <webServer id="feefc7f2-92c8-4365-a4ab-4a03d9544b99" name="Portfoliohome" url="http://linux292.unoeuro.com">
+      <webServer id="feefc7f2-92c8-4365-a4ab-4a03d9544b99" name="Portfoliohome" url="http://portfoliohome.hejfremtid.dk">
         <fileTransfer host="linux292.unoeuro.com" port="21">
           <advancedOptions>
             <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
